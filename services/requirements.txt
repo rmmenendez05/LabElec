@@ -1,0 +1,11 @@
+# Backend LabElec Services
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic[email]==2.14.4
+PyJWT==2.15.1
+bcrypt==5.1.0
+python-multipart==0.0.34   # obligatorio para OAuth2PasswordRequestForm
+
+# Tests
+pytest==9.2.0
+httpx==0.29.0              # lo usa fastapi.testclient.TestClient

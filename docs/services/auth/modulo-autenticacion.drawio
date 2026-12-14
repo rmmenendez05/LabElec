@@ -1,0 +1,1174 @@
+<mxfile host="65bd71144e">
+    <diagram id="clases" name="1. Diagrama de clases">
+        <mxGraphModel dx="813" dy="1008" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="clases-1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;" value="&lt;b&gt;Módulo de autenticación — Diagrama de clases&lt;/b&gt;&lt;br/&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Backend FastAPI (services/auth) + Frontend Expo (LabElec/src/auth). Persistencia en JsonDatabase, colección &lt;i&gt;auth&lt;/i&gt;.&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="50" width="1100" x="20" y="-70" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-28" parent="1" style="shape=folder;tabWidth=230;tabHeight=26;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontStyle=1;fontSize=13;fontFamily=Helvetica;fillColor=#fafafa;strokeColor=#888888;" value="Backend · services/auth (FastAPI · OAuth2 + JWT propio)" vertex="1">
+                    <mxGeometry height="1458" width="1740" x="-10" y="10" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-35" parent="1" style="shape=folder;tabWidth=230;tabHeight=26;tabPosition=left;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=10;spacingTop=2;fontStyle=1;fontSize=13;fontFamily=Helvetica;fillColor=#fafafa;strokeColor=#888888;" value="Frontend · LabElec/src/auth (React Native + Expo)" vertex="1">
+                    <mxGeometry height="370" width="1740" y="1518" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-2" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«enumeration»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;Rol&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;ADMIN&lt;br/&gt;PROFESOR&lt;br/&gt;ALUMNO&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="105" width="190" x="30" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-3" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«abstract»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;font-style:italic;&quot;&gt;Usuario&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ id: str (UUID)&lt;br/&gt;+ email: EmailStr  {único}&lt;br/&gt;+ nombre: str&lt;br/&gt;+ apellidos: str&lt;br/&gt;- password_hash: str&lt;br/&gt;+ rol: Rol&lt;br/&gt;+ activo: bool = True&lt;br/&gt;+ creado_en: datetime&lt;br/&gt;+ ultimo_acceso: datetime | None&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ nombre_completo(): str&lt;br/&gt;+ tiene_permiso(p: Permiso): bool&lt;br/&gt;+ to_publico(): UsuarioPublico&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="268" width="300" x="290" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-4" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;PoliticaAcceso&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ PERMISOS_POR_ROL: dict[Rol, set[Permiso]]&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ permisos(rol: Rol): set[Permiso]&lt;br/&gt;+ tiene_permiso(rol: Rol, p: Permiso): bool&lt;br/&gt;+ es_propietario(u: Usuario, recurso: dict): bool&lt;br/&gt;+ puede(u: Usuario, p: Permiso, recurso=None): bool&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="135" width="360" x="660" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-5" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«enumeration»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;Permiso&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;USUARIOS_GESTIONAR&lt;br/&gt;TURNOS_VER&lt;br/&gt;TURNOS_GESTIONAR_TODOS&lt;br/&gt;TURNOS_GESTIONAR_PROPIOS&lt;br/&gt;ACCESO_LIBRE_VER&lt;br/&gt;ACCESO_LIBRE_CONFIGURAR&lt;br/&gt;RESERVAS_CREAR_PROPIAS&lt;br/&gt;RESERVAS_GESTIONAR_TODAS&lt;br/&gt;INVENTARIO_VER&lt;br/&gt;INVENTARIO_GESTIONAR&lt;br/&gt;PRESTAMOS_REGISTRAR&lt;br/&gt;PRESTAMOS_VER_PROPIOS&lt;br/&gt;MATERIAL_MARCAR_DEFECTUOSO&lt;br/&gt;MATERIAL_REPORTAR_DEFECTUOSO&lt;br/&gt;ASIGNATURA_MATERIAL_INDICAR&lt;br/&gt;STOCK_AVISOS_VER&lt;br/&gt;PUESTOS_VER&lt;br/&gt;PUESTOS_GESTIONAR&lt;br/&gt;PUESTOS_ASIGNAR&lt;br/&gt;INCIDENCIAS_NOTIFICAR&lt;br/&gt;PARTES_ABRIR&lt;br/&gt;PARTES_GESTIONAR&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="428" width="290" x="1080" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-6" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;Administrador&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ tipo: TipoAdministrador&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ rol = Rol.ADMIN&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="84" width="250" x="30" y="408" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-7" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;Profesor&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ departamento: str | None&lt;br/&gt;+ asignaturas_ids: list[str]&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ rol = Rol.PROFESOR&lt;br/&gt;+ imparte(asig_id): bool&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="118" width="250" x="315" y="408" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-8" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;Alumno&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ grupo_id: str&lt;br/&gt;+ curso: str | None&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ rol = Rol.ALUMNO&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="101" width="250" x="600" y="408" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-9" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«enumeration»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;TipoAdministrador&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;TECNICO&lt;br/&gt;RESPONSABLE&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="88" width="250" x="30" y="558" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-10" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#999999;dashed=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«módulo Turnos»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;Asignatura&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ id: str&lt;br/&gt;+ nombre: str&lt;br/&gt;+ materiales_requeridos: list[str]&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="105" width="250" x="315" y="558" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-11" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#999999;dashed=1;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«módulo Turnos»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;Grupo&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ id: str&lt;br/&gt;+ nombre: str&lt;br/&gt;+ asignatura_id: str&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="105" width="250" x="600" y="558" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-12" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;OAuth2PasswordRequestForm&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ username: str  (= email)&lt;br/&gt;+ password: str&lt;br/&gt;+ scope: str = &amp;quot;&amp;quot;&lt;br/&gt;+ grant_type = &amp;quot;password&amp;quot;&lt;br/&gt;(form-urlencoded, fastapi.security)&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="139" width="260" x="1440" y="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-13" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;RegistroAlumnoRequest&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ email: EmailStr&lt;br/&gt;+ password: str  {min 8}&lt;br/&gt;+ nombre: str&lt;br/&gt;+ apellidos: str&lt;br/&gt;+ grupo_id: str&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="139" width="260" x="1440" y="207" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-14" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;CrearUsuarioRequest&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ email: EmailStr&lt;br/&gt;+ password_temporal: str&lt;br/&gt;+ nombre: str&lt;br/&gt;+ apellidos: str&lt;br/&gt;+ rol: Rol&lt;br/&gt;+ datos_rol: dict&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="156" width="260" x="1440" y="364" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-15" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;CambioPasswordRequest&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ password_actual: str&lt;br/&gt;+ password_nueva: str&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="88" width="260" x="1440" y="538" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-16" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;UsuarioPublico&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ id: str&lt;br/&gt;+ email: str&lt;br/&gt;+ nombre: str&lt;br/&gt;+ apellidos: str&lt;br/&gt;+ rol: Rol&lt;br/&gt;+ activo: bool&lt;br/&gt;(sin password_hash)&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="173" width="260" x="1440" y="644" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-17" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;TokenPayload&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ sub: str (id usuario)&lt;br/&gt;+ rol: Rol&lt;br/&gt;+ scopes: list[str] (permisos)&lt;br/&gt;+ iat: int&lt;br/&gt;+ exp: int&lt;br/&gt;+ jti: str&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="156" width="260" x="1440" y="835" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-18" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«DTO pydantic»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;TokenResponse&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ access_token: str&lt;br/&gt;+ token_type = &amp;quot;bearer&amp;quot;&lt;br/&gt;+ expires_in: int&lt;br/&gt;+ usuario: UsuarioPublico&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="122" width="260" x="1440" y="1009" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-19" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«APIRouter»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;AuthRouter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;prefix = &amp;quot;/services/v1/auth&amp;quot;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;POST /register (RegistroAlumnoRequest)&lt;br/&gt;POST /token (OAuth2PasswordRequestForm): TokenResponse&lt;br/&gt;GET /me: UsuarioPublico&lt;br/&gt;PATCH /me (nombre, apellidos)&lt;br/&gt;PATCH /me/password (CambioPasswordRequest)&lt;br/&gt;POST /logout&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="183" width="330" x="30" y="728" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-20" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«APIRouter»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;UsuariosRouter&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;prefix = &amp;quot;/services/v1/auth/users&amp;quot;&lt;br/&gt;deps = [require_roles(ADMIN)]&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;GET / ?rol=&amp;amp;activo=: list[UsuarioPublico]&lt;br/&gt;POST / (CrearUsuarioRequest)&lt;br/&gt;GET /{id}&lt;br/&gt;PATCH /{id} (datos, rol)&lt;br/&gt;PATCH /{id}/estado (activo)&lt;br/&gt;POST /{id}/reset-password&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="200" width="340" x="400" y="728" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-21" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«FastAPI Depends»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;Dependencias&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;oauth2_scheme = OAuth2PasswordBearer(tokenUrl=&amp;quot;/services/v1/auth/token&amp;quot;)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ get_current_user(token): Usuario&lt;br/&gt;+ require_roles(*roles: Rol): Callable&lt;br/&gt;+ require_permiso(p: Permiso): Callable&lt;br/&gt;→ 401 + WWW-Authenticate: Bearer&lt;br/&gt;→ 403 rol/permiso insuficiente&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="166" width="380" x="790" y="728" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-22" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;AuthService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- repo: UsuarioRepository&lt;br/&gt;- hasher: PasswordHasher&lt;br/&gt;- tokens: TokenService&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ registrar_alumno(req): UsuarioPublico&lt;br/&gt;+ autenticar(form): TokenResponse&lt;br/&gt;+ usuario_desde_token(token): Usuario&lt;br/&gt;+ cambiar_password(u, req): None&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="169" width="330" x="30" y="988" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-23" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;UsuarioService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- repo: UsuarioRepository&lt;br/&gt;- hasher: PasswordHasher&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ crear(req: CrearUsuarioRequest): UsuarioPublico&lt;br/&gt;+ listar(rol=None, activo=None)&lt;br/&gt;+ actualizar(id, datos): UsuarioPublico&lt;br/&gt;+ cambiar_rol(id, rol: Rol)&lt;br/&gt;+ set_activo(id, activo: bool)&lt;br/&gt;+ reset_password(id): str&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="186" width="340" x="400" y="988" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-24" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;TokenService&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- secret_key: str  (env JWT_SECRET)&lt;br/&gt;- algoritmo = &amp;quot;HS256&amp;quot;&lt;br/&gt;- expira_min: int = 60&lt;br/&gt;(PyJWT, JWT firmado propio)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ crear_token(u: Usuario): str&lt;br/&gt;+ decodificar(token: str): TokenPayload&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="152" width="380" x="790" y="988" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-25" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;PasswordHasher&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;(bcrypt)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ hash(password: str): str&lt;br/&gt;+ verificar(password, hash): bool&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="101" width="220" x="1200" y="988" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-26" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;b style=&quot;&quot;&gt;UsuarioRepository&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- db: JsonDatabase&lt;br/&gt;- coleccion = &amp;quot;auth&amp;quot;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ crear(u: Usuario): Usuario&lt;br/&gt;+ por_id(id): Usuario | None&lt;br/&gt;+ por_email(email): Usuario | None&lt;br/&gt;+ listar(**filtros): list[Usuario]&lt;br/&gt;+ actualizar(id, datos): Usuario | None&lt;br/&gt;- _a_modelo(dict): Usuario  (según rol)&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="186" width="340" x="400" y="1228" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-27" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#999999;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«core.database (existente)»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;JsonDatabase&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;- data_dir: Path&lt;br/&gt;- _lock: RLock&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ init_collection(col)&lt;br/&gt;+ create / get_by_id / find&lt;br/&gt;+ update / delete&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="149" width="380" x="790" y="1228" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-29" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«React Context»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;AuthContext&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ usuario: UsuarioPublico | null&lt;br/&gt;+ token: string | null&lt;br/&gt;+ cargando: boolean&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ login(email, password): Promise  // POST /services/v1/auth/token&lt;br/&gt;+ registrar(datos): Promise&lt;br/&gt;+ logout(): Promise&lt;br/&gt;+ tienePermiso(p: Permiso): boolean&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="183" width="330" x="30" y="1568" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-30" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«componente»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;AuthProvider&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;children: ReactNode&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;useEffect → restaurar sesión (TokenStorage + GET /services/v1/auth/me)&lt;br/&gt;useState(usuario, token, cargando)&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="115" width="340" x="400" y="1568" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-31" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«hook»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;useAuth&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt; &lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ useAuth(): AuthContext  (useContext)&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="98" width="340" x="400" y="1718" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-32" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«expo-secure-store»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;TokenStorage&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;clave = &amp;quot;labelec.token&amp;quot;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ guardar(token)&lt;br/&gt;+ leer(): string | null&lt;br/&gt;+ borrar()&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="132" width="380" x="790" y="1568" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-33" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«fetch»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;ApiClient&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;baseUrl: string (EXPO_PUBLIC_API_URL)&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;+ request(ruta, opciones)  // añade Authorization: Bearer&lt;br/&gt;+ onUnauthorized → logout()  (401)&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="115" width="380" x="790" y="1718" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-34" parent="1" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;p style=&quot;margin:0px;margin-top:4px;text-align:center;&quot;&gt;&lt;i&gt;«layout Expo Router»&lt;/i&gt;&lt;br/&gt;&lt;b style=&quot;&quot;&gt;RoleGuard&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;rolesPermitidos: Rol[]&lt;/p&gt;&lt;hr size=&quot;1&quot;/&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;Expo Router: src/app/(auth)/login, src/app/(auth)/registro&lt;br/&gt;src/app/(admin)/_layout · src/app/(profesor)/_layout · src/app/(alumno)/_layout&lt;br/&gt;→ &amp;lt;Redirect&amp;gt; a login si no hay sesión o a la zona de su rol&lt;/p&gt;" vertex="1">
+                    <mxGeometry height="132" width="500" x="1210" y="1568" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-36" edge="1" parent="1" source="clases-6" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="clases-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-37" edge="1" parent="1" source="clases-7" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="clases-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-38" edge="1" parent="1" source="clases-8" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="clases-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-39" edge="1" parent="1" source="clases-3" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0;exitY=0.25;entryX=1;entryY=0.25;" target="clases-2" value="rol 1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-40" edge="1" parent="1" source="clases-6" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="clases-9" value="tipo 1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-41" edge="1" parent="1" source="clases-7" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="clases-10" value="imparte 0..*">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-42" edge="1" parent="1" source="clases-8" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;" target="clases-11" value="pertenece a 1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-43" edge="1" parent="1" source="clases-4" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.3;entryX=0;entryY=0.1;" target="clases-5" value="usa">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-44" edge="1" parent="1" source="clases-3" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.85;entryX=0;entryY=0.5;" target="clases-4" value="consulta">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-45" edge="1" parent="1" source="clases-19" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="clases-22" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-46" edge="1" parent="1" source="clases-20" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="clases-23" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-47" edge="1" parent="1" source="clases-20" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.3;entryX=0;entryY=0.3;" target="clases-21" value="Depends">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-48" edge="1" parent="1" source="clases-21" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="clases-24" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-49" edge="1" parent="1" source="clases-21" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="clases-4" value="usa">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-50" edge="1" parent="1" source="clases-22" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.15;entryX=0;entryY=0.15;" target="clases-24" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-51" edge="1" parent="1" source="clases-22" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" target="clases-25" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-52" edge="1" parent="1" source="clases-23" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.9;entryX=0;entryY=0.8;" target="clases-25" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-53" edge="1" parent="1" source="clases-22" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.25;exitY=1;entryX=0;entryY=0.5;" target="clases-26" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-54" edge="1" parent="1" source="clases-23" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="clases-26" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-55" edge="1" parent="1" source="clases-26" style="endArrow=open;startArrow=diamondThin;startFill=1;startSize=14;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="clases-27" value="db">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-56" edge="1" parent="1" source="clases-24" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="clases-17" value="crea / lee">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-57" edge="1" parent="1" source="clases-30" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="clases-29" value="provee">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-58" edge="1" parent="1" source="clases-31" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0;exitY=0.5;entryX=0.5;entryY=1;" target="clases-29" value="useContext">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-59" edge="1" parent="1" source="clases-30" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="clases-32" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-60" edge="1" parent="1" source="clases-30" style="endArrow=open;endFill=0;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=1;exitY=0.85;entryX=0;entryY=0.5;" target="clases-33" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-61" edge="1" parent="1" source="clases-34" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.25;exitY=1;entryX=1;entryY=0.8;" target="clases-31" value="usa">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-62" edge="1" parent="1" source="clases-33" style="endArrow=open;endFill=0;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;fontSize=10;exitX=0.5;exitY=1;entryX=0;entryY=0.5;dashPattern=8 4;strokeColor=#d79b00;fontColor=#d79b00;" target="clases-19" value="HTTPS · JSON · Bearer JWT">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-63" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Dominio" vertex="1">
+                    <mxGeometry height="30" width="150" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-64" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" value="Enumeración" vertex="1">
+                    <mxGeometry height="30" width="150" x="165" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-65" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f8cecc;strokeColor=#b85450;" value="Seguridad / RBAC" vertex="1">
+                    <mxGeometry height="30" width="150" x="330" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-66" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" value="Servicio / repositorio" vertex="1">
+                    <mxGeometry height="30" width="150" x="495" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-67" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Endpoints" vertex="1">
+                    <mxGeometry height="30" width="150" x="660" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-68" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" value="DTO" vertex="1">
+                    <mxGeometry height="30" width="150" x="825" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-69" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Frontend" vertex="1">
+                    <mxGeometry height="30" width="150" x="990" y="1918" as="geometry"/>
+                </mxCell>
+                <mxCell id="clases-70" parent="1" style="rounded=1;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#999999;" value="Externo / otro módulo" vertex="1">
+                    <mxGeometry height="30" width="150" x="1155" y="1918" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="funcional" name="2. Diagrama funcional (casos de uso)">
+        <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="funcional-1" value="&lt;b&gt;Diagrama funcional — Casos de uso por rol&lt;/b&gt;&lt;br/&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Alumno, Profesor y Administrador heredan los casos de «Usuario». Todos los casos, salvo «Iniciar sesión» y «Registrarse», requieren una sesión iniciada (JWT válido).&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="-70" width="1500" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-2" value="&lt;b&gt;Sistema LabElec&lt;/b&gt;" style="rounded=0;html=1;verticalAlign=top;align=left;spacingLeft=10;fontSize=14;fontFamily=Helvetica;fillColor=none;strokeColor=#333333;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="0" width="1820" height="700" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-3" value="Usuario&#xa;(cualquier rol)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;fontColor=#555555;" parent="1" vertex="1">
+                    <mxGeometry x="40" y="70" width="36" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-4" value="Iniciar sesión" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-5" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-4">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="370.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-6" value="Cerrar sesión" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="468" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-7" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-6">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="548.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-8" value="Gestionar mi perfil y contraseña" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="646" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-9" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-8">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="726.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-10" value="Ver calendario semanal de turnos" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="824" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-11" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-10">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="904.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-12" value="Ver franjas libres y aforo" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="1002" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-13" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-12">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="1082.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-14" value="Consultar inventario (búsqueda y filtros)" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1180" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-15" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-14">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="1260.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-16" value="Consultar mis préstamos" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1358" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-17" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-16">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="1438.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-18" value="Ver mapa de puestos y su estado" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1536" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-19" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-18">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="1616.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-20" value="Notificar incidencia en un puesto" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1714" y="75" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-21" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-3" target="funcional-20">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="87"/>
+                            <mxPoint x="235" y="52"/>
+                            <mxPoint x="1794.0" y="52"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-22" value="" style="line;strokeWidth=1;html=1;strokeColor=#cccccc;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="190" width="1820" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-23" value="Alumno" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="240" width="36" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-24" value="Registrarse (cuenta de alumno)" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="245" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-25" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-23" target="funcional-24">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="257"/>
+                            <mxPoint x="235" y="222"/>
+                            <mxPoint x="370.0" y="222"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-26" value="Reservar plaza o puesto&lt;br/&gt;&lt;i style=&#39;font-size:9px&#39;&gt;«include» controlar aforo&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="468" y="245" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-27" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-23" target="funcional-26">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="257"/>
+                            <mxPoint x="235" y="222"/>
+                            <mxPoint x="548.0" y="222"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-28" value="Cancelar mi reserva" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="646" y="245" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-29" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-23" target="funcional-28">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="257"/>
+                            <mxPoint x="235" y="222"/>
+                            <mxPoint x="726.0" y="222"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-30" value="Reportar componente defectuoso" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="824" y="245" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-31" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-23" target="funcional-30">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="257"/>
+                            <mxPoint x="235" y="222"/>
+                            <mxPoint x="904.0" y="222"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-32" value="" style="line;strokeWidth=1;html=1;strokeColor=#cccccc;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="360" width="1820" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-33" value="Profesor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="410" width="36" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-34" value="Gestionar mis turnos&lt;br/&gt;&lt;i style=&#39;font-size:9px&#39;&gt;«include» evitar solapamientos&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="415" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-35" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-33" target="funcional-34">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="427"/>
+                            <mxPoint x="235" y="392"/>
+                            <mxPoint x="370.0" y="392"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-36" value="Asignar puestos a mis turnos" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="468" y="415" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-37" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-33" target="funcional-36">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="427"/>
+                            <mxPoint x="235" y="392"/>
+                            <mxPoint x="548.0" y="392"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-38" value="Indicar material necesario de mis asignaturas" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="646" y="415" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-39" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-33" target="funcional-38">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="427"/>
+                            <mxPoint x="235" y="392"/>
+                            <mxPoint x="726.0" y="392"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-40" value="Ver avisos de stock bajo (mis asignaturas)" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="824" y="415" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-41" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-33" target="funcional-40">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="427"/>
+                            <mxPoint x="235" y="392"/>
+                            <mxPoint x="904.0" y="392"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-42" value="Marcar componente como defectuoso" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1002" y="415" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-43" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-33" target="funcional-42">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="427"/>
+                            <mxPoint x="235" y="392"/>
+                            <mxPoint x="1082.0" y="392"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-44" value="Abrir parte de incidente" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1180" y="415" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-45" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-33" target="funcional-44">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="427"/>
+                            <mxPoint x="235" y="392"/>
+                            <mxPoint x="1260.0" y="392"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-46" value="" style="line;strokeWidth=1;html=1;strokeColor=#cccccc;dashed=1;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="530" width="1820" height="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-47" value="Administrador&#xa;(técnico / responsable)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="110" y="580" width="36" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-48" value="Gestionar usuarios y roles (alta, rol, activar/desactivar)" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="290" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-49" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-48">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="370.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-50" value="Gestionar todos los turnos&lt;br/&gt;&lt;i style=&#39;font-size:9px&#39;&gt;«include» evitar solapamientos&lt;/i&gt;" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="468" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-51" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-50">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="548.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-52" value="Configurar franjas de acceso libre y aforo" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="646" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-53" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-52">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="726.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-54" value="Gestionar todas las reservas" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="824" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-55" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-54">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="904.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-56" value="Gestionar material (alta, baja, modificación, defectuoso)" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1002" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-57" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-56">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="1082.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-58" value="Registrar préstamos y devoluciones" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1180" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-59" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-58">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="1260.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-60" value="Ver avisos de stock bajo" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="1358" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-61" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-60">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="1438.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-62" value="Gestionar puestos y su estado" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1536" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-63" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-62">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="1616.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-64" value="Asignar puestos a turnos y reservas" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1714" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-65" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-64">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="1794.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-66" value="Gestionar partes de incidente (reparación y cierre)" style="ellipse;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1892" y="585" width="160" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-67" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#555555;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" parent="1" edge="1" source="funcional-47" target="funcional-66">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="235" y="597"/>
+                            <mxPoint x="235" y="562"/>
+                            <mxPoint x="1972.0" y="562"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-68" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDy=30;" parent="1" edge="1" source="funcional-23" target="funcional-3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="80" y="275"/>
+                            <mxPoint x="58" y="275"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-69" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDy=30;" parent="1" edge="1" source="funcional-33" target="funcional-3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="80" y="445"/>
+                            <mxPoint x="58" y="445"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-70" value="" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDy=30;" parent="1" edge="1" source="funcional-47" target="funcional-3">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="80" y="615"/>
+                            <mxPoint x="58" y="615"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="funcional-71" value="Autenticación / usuarios" style="ellipse;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+                    <mxGeometry x="260" y="740" width="190" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-72" value="R1 · Turnos de profesores" style="ellipse;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="465" y="740" width="190" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-73" value="R2 · Acceso libre" style="ellipse;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="670" y="740" width="190" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-74" value="R3 · Inventario" style="ellipse;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#d79b00;" parent="1" vertex="1">
+                    <mxGeometry x="875" y="740" width="190" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-75" value="R4 · Puestos de trabajo" style="ellipse;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;" parent="1" vertex="1">
+                    <mxGeometry x="1080" y="740" width="190" height="34" as="geometry"/>
+                </mxCell>
+                <mxCell id="funcional-76" value="&lt;b&gt;Reglas del sistema&lt;/b&gt;&lt;br/&gt;• Solo el backend decide permisos (RBAC + propiedad del recurso); la app solo oculta opciones.&lt;br/&gt;• «mis/mi» = el recurso pertenece al usuario (profesor_id / alumno_id == usuario.id).&lt;br/&gt;• Una reserva se rechaza si la franja alcanzó el aforo máximo o el puesto no está libre.&lt;br/&gt;• Un turno se rechaza si se solapa con otro (mismo día y franja)." style="shape=note;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=6;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;size=14;" parent="1" vertex="1">
+                    <mxGeometry x="1305" y="720" width="560" height="90" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="flujo" name="3. Flujo de acceso">
+        <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="flujo-1" value="&lt;b&gt;Flujo de acceso a la app&lt;/b&gt;&lt;br/&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Arranque, inicio de sesión, registro de alumno y redirección por rol (Expo Router + AuthContext + API /auth).&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="-70" width="1200" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-2" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
+                    <mxGeometry x="285" y="0" width="30" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-3" value="Abrir la app&lt;br/&gt;(AuthProvider monta)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="60" width="160" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-4" value="¿Hay token en&lt;br/&gt;SecureStore?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="140" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-5" value="GET /services/v1/auth/me&lt;br/&gt;Authorization: Bearer" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="260" width="160" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-6" value="¿200 OK y&lt;br/&gt;usuario activo?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="340" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-7" value="Borrar token" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="430" y="355" width="120" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-8" value="&lt;b&gt;Pantalla Login&lt;/b&gt;&lt;br/&gt;(auth)/login&lt;br/&gt;email + contraseña" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="140" width="180" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-9" value="POST /services/v1/auth/token&lt;br/&gt;(OAuth2 password, form)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="650" y="260" width="160" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-10" value="¿Credenciales&lt;br/&gt;válidas y activo?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="660" y="340" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-11" value="Mostrar error&lt;br/&gt;(401: credenciales · 403: cuenta desactivada)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="870" y="255" width="200" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-12" value="Guardar token en SecureStore&lt;br/&gt;y usuario en AuthContext" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="640" y="460" width="180" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-13" value="&lt;b&gt;Pantalla Registro&lt;/b&gt;&lt;br/&gt;(auth)/registro&lt;br/&gt;solo alumnos" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" parent="1" vertex="1">
+                    <mxGeometry x="1120" y="140" width="180" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-14" value="POST /services/v1/auth/register&lt;br/&gt;rol = ALUMNO (forzado)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#9673a6;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="1120" y="260" width="180" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-15" value="¿Email libre y&lt;br/&gt;datos válidos?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="1140" y="340" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-16" value="Mostrar error&lt;br/&gt;(409 email en uso · 422)" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;arcSize=30;" parent="1" vertex="1">
+                    <mxGeometry x="1340" y="355" width="170" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-17" value="¿usuario.rol?" style="rhombus;whiteSpace=wrap;html=1;fontSize=10;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;" parent="1" vertex="1">
+                    <mxGeometry x="230" y="560" width="140" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-18" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-5" target="flujo-6">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-19" value="&lt;b&gt;Zona Administrador&lt;/b&gt; · src/app/(admin)&lt;br/&gt;Tabs: Usuarios · Turnos · Acceso libre · Inventario · Préstamos · Puestos · Partes" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Helvetica;fillColor=#f8cecc;strokeColor=#b85450;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="720" width="380" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-20" value="&lt;b&gt;Zona Profesor&lt;/b&gt; · src/app/(profesor)&lt;br/&gt;Tabs: Calendario · Mis turnos · Inventario · Puestos · Incidencias" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#6c8ebf;" parent="1" vertex="1">
+                    <mxGeometry x="440" y="720" width="380" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-21" value="&lt;b&gt;Zona Alumno&lt;/b&gt; · src/app/(alumno)&lt;br/&gt;Tabs: Calendario · Acceso libre · Mis reservas · Inventario · Puestos" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;fontSize=11;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#82b366;" parent="1" vertex="1">
+                    <mxGeometry x="860" y="720" width="380" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-22" value="&lt;b&gt;Durante la sesión&lt;/b&gt;&lt;br/&gt;• ApiClient añade &lt;i&gt;Authorization: Bearer &amp;lt;jwt&amp;gt;&lt;/i&gt; a cada petición.&lt;br/&gt;• Respuesta 401 (token caducado/inválido) → logout() → Login.&lt;br/&gt;• Respuesta 403 → mensaje «No tienes permiso».&lt;br/&gt;• Cerrar sesión: borrar token de SecureStore + limpiar AuthContext.&lt;br/&gt;• Un layout de rol que no coincide con usuario.rol redirige a la zona correcta." style="shape=note;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=6;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;size=14;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="840" width="640" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-23" value="&lt;b&gt;Altas de cuentas&lt;/b&gt;&lt;br/&gt;• Alumno: se registra desde la app (queda activo, rol ALUMNO).&lt;br/&gt;• Profesor y Administrador: solo los crea un Administrador (POST /services/v1/auth/users) con contraseña temporal.&lt;br/&gt;• Primer administrador: lo crea el backend al arrancar a partir de variables de entorno (pendiente)." style="shape=note;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=6;fontSize=11;fontFamily=Helvetica;fillColor=#fff2cc;strokeColor=#d6b656;size=14;" parent="1" vertex="1">
+                    <mxGeometry x="700" y="840" width="640" height="90" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-24" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-2" target="flujo-3">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-25" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-3" target="flujo-4">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-26" value="sí" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-4" target="flujo-5">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-27" value="no" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-4" target="flujo-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-28" value="no" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-6" target="flujo-7">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-29" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=1;exitY=0.5;entryX=0;entryY=0.75;" parent="1" edge="1" source="flujo-7" target="flujo-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-30" value="sí" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-6" target="flujo-17">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-31" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-8" target="flujo-9">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-32" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-9" target="flujo-10">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-33" value="no" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" parent="1" edge="1" source="flujo-10" target="flujo-11">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-34" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" parent="1" edge="1" source="flujo-11" target="flujo-8">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-35" value="sí" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-10" target="flujo-12">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-36" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" parent="1" edge="1" source="flujo-12" target="flujo-17">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-37" value="«Crear cuenta»" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=1;exitY=0.25;entryX=0;entryY=0.25;dashed=1;" parent="1" edge="1" source="flujo-8" target="flujo-13">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-38" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-13" target="flujo-14">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-39" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-14" target="flujo-15">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-40" value="no" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;" parent="1" edge="1" source="flujo-15" target="flujo-16">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-41" value="" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=0;entryX=1;entryY=0.5;" parent="1" edge="1" source="flujo-16" target="flujo-13">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-42" value="sí · devuelve TokenResponse&lt;br/&gt;(login automático)" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" parent="1" edge="1" source="flujo-15" target="flujo-12">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-43" value="ADMIN" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="flujo-17" target="flujo-19">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-44" value="PROFESOR" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="flujo-17" target="flujo-20">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="flujo-45" value="ALUMNO" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="flujo-17" target="flujo-21">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+    <diagram id="permisos" name="4. Matriz de permisos">
+        <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="permisos-1" value="&lt;b&gt;Matriz de permisos por rol&lt;/b&gt;&lt;br/&gt;&lt;span style=&#39;font-size:11px&#39;&gt;La aplica el backend con PoliticaAcceso + Dependencias (require_permiso); «los suyos» = comprobación de propiedad.&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;fontSize=18;fontFamily=Helvetica;" parent="1" vertex="1">
+                    <mxGeometry x="20" y="-70" width="1100" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-2" value="Módulo" style="html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;fillColor=#333333;fontColor=#ffffff;strokeColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="0" width="190" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-3" value="Acción" style="html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;fillColor=#333333;fontColor=#ffffff;strokeColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="0" width="400" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-4" value="Administrador" style="html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;fillColor=#333333;fontColor=#ffffff;strokeColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="0" width="170" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-5" value="Profesor" style="html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;fillColor=#333333;fontColor=#ffffff;strokeColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="0" width="170" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-6" value="Alumno" style="html=1;whiteSpace=wrap;fontStyle=1;fontSize=12;fontFamily=Helvetica;fillColor=#333333;fontColor=#ffffff;strokeColor=#ffffff;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="0" width="170" height="36" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-7" value="Autenticación / usuarios" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="36" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-8" value="Iniciar/cerrar sesión, ver perfil, cambiar contraseña" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="36" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-9" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="36" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-10" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="36" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-11" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="36" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-12" value="Autenticación / usuarios" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="66" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-13" value="Registrarse desde la app" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="66" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-14" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="66" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-15" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="66" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-16" value="✔ (rol ALUMNO)" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="66" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-17" value="Autenticación / usuarios" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="96" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-18" value="Crear cuentas de profesor o administrador" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="96" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-19" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="96" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-20" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="96" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-21" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="96" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-22" value="Autenticación / usuarios" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#f5f5f5;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="126" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-23" value="Listar usuarios, cambiar rol, activar/desactivar" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="126" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-24" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="126" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-25" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="126" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-26" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="126" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-27" value="R1 · Turnos de profesores" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="156" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-28" value="Ver calendario / lista semanal de turnos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="156" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-29" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="156" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-30" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="156" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-31" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="156" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-32" value="R1 · Turnos de profesores" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#dae8fc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="186" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-33" value="Crear, editar y eliminar turnos fijos (sin solapamientos)" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="186" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-34" value="✔ todos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="186" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-35" value="✔ solo los suyos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="186" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-36" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="186" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-37" value="R2 · Acceso libre" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="216" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-38" value="Ver franjas de acceso libre y plazas disponibles" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="216" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-39" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="216" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-40" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="216" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-41" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="216" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-42" value="R2 · Acceso libre" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="246" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-43" value="Configurar franjas de acceso libre y aforo máximo" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="246" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-44" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="246" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-45" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="246" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-46" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="246" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-47" value="R2 · Acceso libre" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="276" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-48" value="Reservar plaza o puesto (respetando aforo)" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="276" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-49" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="276" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-50" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="276" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-51" value="✔ para sí mismo" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="276" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-52" value="R2 · Acceso libre" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#d5e8d4;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="306" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-53" value="Cancelar reservas" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="306" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-54" value="✔ cualquiera" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="306" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-55" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="306" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-56" value="✔ solo las suyas" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="306" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-57" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="336" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-58" value="Consultar inventario con búsqueda y filtros" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="336" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-59" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="336" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-60" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="336" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-61" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="336" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-62" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="366" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-63" value="Alta, baja y modificación de material" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="366" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-64" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="366" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-65" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="366" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-66" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="366" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-67" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="396" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-68" value="Registrar préstamos y devoluciones" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="396" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-69" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="396" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-70" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="396" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-71" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="396" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-72" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="426" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-73" value="Consultar préstamos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="426" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-74" value="✔ todos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="426" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-75" value="✔ los suyos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="426" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-76" value="✔ los suyos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="426" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-77" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="456" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-78" value="Ver avisos de stock bajo" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="456" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-79" value="✔ todos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="456" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-80" value="✔ de sus asignaturas" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="456" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-81" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="456" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-82" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="486" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-83" value="Marcar componente como defectuoso" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="486" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-84" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="486" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-85" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="486" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-86" value="Solo reportar" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#a86400;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="486" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-87" value="R3 · Inventario" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#ffe6cc;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="516" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-88" value="Indicar materiales que necesita una asignatura" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="516" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-89" value="✔ todas" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="516" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-90" value="✔ sus asignaturas" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="516" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-91" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="516" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-92" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="546" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-93" value="Ver mapa / lista de puestos y su estado" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="546" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-94" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="546" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-95" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="546" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-96" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="546" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-97" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="576" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-98" value="Alta/baja de puestos y cambio de estado" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="576" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-99" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="576" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-100" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="576" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-101" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="576" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-102" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="606" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-103" value="Asignar puestos a turnos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="606" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-104" value="✔ todos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="606" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-105" value="✔ sus turnos" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="606" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-106" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="606" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-107" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="636" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-108" value="Asignar puesto a una reserva" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="636" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-109" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="636" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-110" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="636" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-111" value="Al reservar" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#a86400;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="636" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-112" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="666" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-113" value="Notificar incidencia en un puesto" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="666" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-114" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="666" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-115" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="666" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-116" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="666" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-117" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="696" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-118" value="Abrir parte de incidente" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="696" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-119" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="696" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-120" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="696" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-121" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#f7f7f7;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="696" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-122" value="R4 · Puestos de trabajo" style="html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;fontFamily=Helvetica;fillColor=#e1d5e7;strokeColor=#ffffff;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="0" y="726" width="190" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-123" value="Gestionar y cerrar partes (reparación)" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;align=left;spacingLeft=6;" parent="1" vertex="1">
+                    <mxGeometry x="190" y="726" width="400" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-124" value="✔" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#2e7d32;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="590" y="726" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-125" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="760" y="726" width="170" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="permisos-126" value="✘" style="html=1;whiteSpace=wrap;fontSize=11;fontFamily=Helvetica;fillColor=#ffffff;strokeColor=#dddddd;fontColor=#c62828;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="930" y="726" width="170" height="30" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

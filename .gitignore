@@ -1,0 +1,74 @@
+# Entornos y configuracion local
+.env
+.env.*
+!.env.example
+.claude/
+.vscode/
+.idea/
+
+# Dependencias y entornos virtuales
+node_modules/
+.venv/
+venv/
+env/
+
+# Bases de datos y datos locales generados
+services/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend Expo, React Native y TypeScript
+.expo/
+.metro-health-check*
+dist/
+web-build/
+coverage/
+*.tsbuildinfo
+/LabElec/android/
+/LabElec/ios/
+/LabElec/.expo/
+/LabElec/dist/
+/LabElec/web-build/
+
+# Dependencias y logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+pnpm-debug.*
+*.log
+
+# Archivos temporales y del sistema
+*.tmp
+*.temp
+*.swp
+*.orig.*
+.DS_Store
+Thumbs.db
+*.pyd
+
+# Artefactos nativos o locales sensibles
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.pem
+*.apk
+*.aab
+*.ipa
+
+# Cachés internas de herramientas
+.github/modernize/.runtime/
+services/.github/modernize/.runtime/
