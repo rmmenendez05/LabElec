@@ -72,3 +72,4 @@ Thumbs.db
 # Cachés internas de herramientas
 .github/modernize/.runtime/
 services/.github/modernize/.runtime/
+.git.lab-elec-backup/
