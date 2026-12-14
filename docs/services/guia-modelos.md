@@ -1,5 +1,18 @@
 # Guía: cómo crear modelos en LabElec Services
 
+<div align="center">
+
+[![Pydantic](https://img.shields.io/badge/Pydantic-v2-E92063)](../../services/auth/schemas.py)
+[![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)](../../services/main.py)
+[![Referencia](https://img.shields.io/badge/Nivel-avanzado-6F42C1)](.)
+
+</div>
+
+[← Arquitectura](arquitectura.md) · [Guía de uso](guia-uso.md) · [Base JSON](guia-base-datos-json.md)
+
+> [!IMPORTANT]
+> **Regla principal:** separa modelos de entrada, documentos internos y respuestas públicas.
+
 Los **modelos** son clases de **Pydantic v2** que describen la forma de los datos. En este proyecto cumplen tres funciones:
 
 1. **Validar** lo que llega a la API (FastAPI devuelve `422` automáticamente si algo no cuadra).

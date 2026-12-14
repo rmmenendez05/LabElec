@@ -1,5 +1,18 @@
 # Frontend LabElec (React Native + Expo)
 
+<div align="center">
+
+[![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=white)](../../LabElec/package.json)
+[![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?logo=expo&logoColor=white)](../../LabElec/app.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](../../LabElec/tsconfig.json)
+
+</div>
+
+[← Índice](../../README.md) · [Arquitectura backend](../services/arquitectura.md) · [Diagrama](frontend.drawio)
+
+> [!NOTE]
+> **Referencia de interfaz:** estructura de rutas, navegación por roles, componentes reutilizables y estado de sesión.
+
 Diseño de la app móvil de la **Práctica 3** (`docs/requisitos/`). Usa el backend de [`docs/services`](../services/arquitectura.md) a través de su API `/services/v1/<modulo>`.
 
 Diagramas: [`frontend.drawio`](frontend.drawio). Tiene cuatro páginas:
@@ -9,7 +22,7 @@ Diagramas: [`frontend.drawio`](frontend.drawio). Tiene cuatro páginas:
 3. **Flujo de sesión**: arranque, login, registro y token caducado.
 4. **Pantallas por requisito**: qué pantalla cubre cada punto de R1–R4 y cada requisito técnico.
 
-Cómo usarlos y cómo arrancar la app: [guia-uso-frontend.md](guia-uso-frontend.md).
+Para arrancar y configurar la app, consulta la sección [Inicio rápido](../../README.md#inicio-rápido).
 
 ---
 

@@ -1,5 +1,18 @@
 # Guía rápida: base de datos JSON (`core/database.py`)
 
+<div align="center">
+
+[![Python](https://img.shields.io/badge/Python-JSON-3776AB?logo=python&logoColor=white)](../../services/core/database.py)
+[![Persistencia](https://img.shields.io/badge/Almacenamiento-local-323330)](../../services/data)
+[![Referencia](https://img.shields.io/badge/Nivel-técnico-6F42C1)](.)
+
+</div>
+
+[← Arquitectura](arquitectura.md) · [Guía de modelos](guia-modelos.md) · [Guía de uso](guia-uso.md)
+
+> [!TIP]
+> **Concepto clave:** cada colección se representa con una lista de documentos JSON identificada por `id`.
+
 El backend (`services/`) guarda los datos en archivos JSON con la clase `JsonDatabase`. No necesita instalar ningún motor de base de datos.
 
 ## Cómo se guardan los datos

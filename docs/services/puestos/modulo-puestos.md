@@ -1,5 +1,18 @@
 # Módulo de puestos (R4)
 
+<div align="center">
+
+[![Modulo](https://img.shields.io/badge/Módulo-puestos-3178C6)](../../../services/puestos)
+[![Requisito](https://img.shields.io/badge/R4-Puestos-2EA44F)](../../requisitos)
+[![Diagrama](https://img.shields.io/badge/Diagramas-draw.io-F08705)](modulo-puestos.drawio)
+
+</div>
+
+[← Arquitectura](../arquitectura.md) · [API](../../../services/puestos/router.py) · [Diagrama](modulo-puestos.drawio)
+
+> [!NOTE]
+> **Responsabilidad:** mapa de puestos, estados reales, incidencias, partes y reparación.
+
 Diseño del requisito **R4 · Puestos de trabajo**:
 
 - Mapa o lista de puestos con su estado: libre, ocupado, reservado o averiado.

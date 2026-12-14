@@ -1,5 +1,18 @@
 # Módulo de acceso libre (R2)
 
+<div align="center">
+
+[![Modulo](https://img.shields.io/badge/Módulo-acceso_libre-3178C6)](../../../services/acceso_libre)
+[![Requisito](https://img.shields.io/badge/R2-Acceso_libre-2EA44F)](../../requisitos)
+[![Diagrama](https://img.shields.io/badge/Diagramas-draw.io-F08705)](modulo-acceso-libre.drawio)
+
+</div>
+
+[← Arquitectura](../arquitectura.md) · [API](../../../services/acceso_libre/router.py) · [Diagrama](modulo-acceso-libre.drawio)
+
+> [!NOTE]
+> **Responsabilidad:** franjas disponibles, aforo, reservas de plaza o puesto y cancelaciones.
+
 Diseño del requisito **R2 · Turnos de acceso libre**:
 
 - Mostrar las franjas en las que el laboratorio está disponible sin clase.

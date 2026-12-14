@@ -1,5 +1,18 @@
 # Guía de uso: diagramas, backend, API y tests
 
+<div align="center">
+
+[![Backend](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)](../../services/main.py)
+[![Tests](https://img.shields.io/badge/Pytest-suite-0A9EDC?logo=pytest&logoColor=white)](../../services/tests)
+[![Draw.io](https://img.shields.io/badge/Diagramas-draw.io-F08705)](arquitectura.drawio)
+
+</div>
+
+[← Arquitectura](arquitectura.md) · [Guía de modelos](guia-modelos.md) · [Base JSON](guia-base-datos-json.md)
+
+> [!TIP]
+> **Guía práctica:** comienza por los diagramas, continúa con el arranque y termina con las pruebas de API.
+
 Esta guía explica cómo trabajar con la documentación y con el backend de LabElec. Contenido:
 
 1. [Diagramas draw.io](#1-diagramas-drawio): dónde están, cómo abrirlos, cómo leerlos y cómo editarlos.

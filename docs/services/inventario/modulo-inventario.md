@@ -1,5 +1,18 @@
 # Módulo de inventario (R3)
 
+<div align="center">
+
+[![Modulo](https://img.shields.io/badge/Módulo-inventario-3178C6)](../../../services/inventario)
+[![Requisito](https://img.shields.io/badge/R3-Inventario-2EA44F)](../../requisitos)
+[![Diagrama](https://img.shields.io/badge/Diagramas-draw.io-F08705)](modulo-inventario.drawio)
+
+</div>
+
+[← Arquitectura](../arquitectura.md) · [API](../../../services/inventario/router.py) · [Diagrama](modulo-inventario.drawio)
+
+> [!NOTE]
+> **Responsabilidad:** materiales, existencias, préstamos, devoluciones, defectos y asignaturas.
+
 Diseño del requisito **R3 · Inventario**:
 
 - Listado de material: nombre, categoría, cantidad, estado y ubicación.

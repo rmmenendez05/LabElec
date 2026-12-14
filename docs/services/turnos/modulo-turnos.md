@@ -1,5 +1,18 @@
 # Módulo de turnos (R1)
 
+<div align="center">
+
+[![Modulo](https://img.shields.io/badge/Módulo-turnos-3178C6)](../../../services/turnos)
+[![Requisito](https://img.shields.io/badge/R1-Turnos-2EA44F)](../../requisitos)
+[![Diagrama](https://img.shields.io/badge/Diagramas-draw.io-F08705)](modulo-turnos.drawio)
+
+</div>
+
+[← Arquitectura](../arquitectura.md) · [API](../../../services/turnos/router.py) · [Diagrama](modulo-turnos.drawio)
+
+> [!NOTE]
+> **Responsabilidad:** turnos semanales, asignaturas, grupos, profesores y prevención de solapamientos.
+
 Diseño del requisito **R1 · Turnos de profesores y asignaturas**:
 
 - Crear, editar y eliminar turnos fijos: asignatura, profesor, grupo, día y franja horaria.

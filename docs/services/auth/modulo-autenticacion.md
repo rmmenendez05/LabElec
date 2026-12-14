@@ -1,5 +1,18 @@
 # Módulo de autenticación y roles
 
+<div align="center">
+
+[![Modulo](https://img.shields.io/badge/Módulo-auth-E92063)](../../../services/auth)
+[![Roles](https://img.shields.io/badge/Roles-ADMIN%20·%20PROFESOR%20·%20ALUMNO-6F42C1)](../../../services/auth/permisos.py)
+[![Diagrama](https://img.shields.io/badge/Diagramas-draw.io-F08705)](modulo-autenticacion.drawio)
+
+</div>
+
+[← Arquitectura](../arquitectura.md) · [API](../../../services/auth/router.py) · [Diagrama](modulo-autenticacion.drawio)
+
+> [!NOTE]
+> **Responsabilidad:** identidad, sesiones JWT, registro público, gestión de usuarios y matriz de permisos.
+
 Diseño del módulo de autenticación de LabElec, adaptado a la **Práctica 3: App de gestión para el Laboratorio de Electrónica** (`docs/requisitos/`).
 
 Diagramas: [`modulo-autenticacion.drawio`](modulo-autenticacion.drawio). Ábrelo en draw.io (app de escritorio, extensión *Draw.io Integration* de VS Code o app.diagrams.net). Tiene cuatro páginas:

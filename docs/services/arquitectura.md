@@ -1,5 +1,18 @@
 # Arquitectura del backend (LabElec Services)
 
+<div align="center">
+
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.168-009688?logo=fastapi&logoColor=white)](../../services/main.py)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](../../services/requirements.txt)
+[![Data](https://img.shields.io/badge/Persistencia-JSON-323330)](../../services/core/database.py)
+
+</div>
+
+[← Índice](../../README.md) · [Frontend](../frontend/frontend.md) · [Diagrama](arquitectura.drawio)
+
+> [!NOTE]
+> **Referencia arquitectónica:** módulos, rutas comunes, capas, errores y modelo de datos del backend.
+
 Backend en **FastAPI** para la Práctica 3 (`docs/requisitos/`). Persiste en archivos JSON con `JsonDatabase` (ver [guia-base-datos-json.md](guia-base-datos-json.md)).
 
 Diagramas: [`arquitectura.drawio`](arquitectura.drawio), con dos páginas:
